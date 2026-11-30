@@ -1,0 +1,8 @@
+{
+  "name": "aoc-kotlin",
+  "image": "gradle:8.14-jdk21",
+  "remoteUser": "gradle",
+  "mounts": [
+    "source=aoc-gradle-cache,target=/home/gradle/.gradle,type=volume"
+  ]
+}

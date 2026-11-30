@@ -1,0 +1,19 @@
+#!/bin/sh
+# Usage: ./aoc <day>      run that day inside the container
+#        ./aoc stop       stop the container (Gradle cache survives in a volume)
+set -e
+NAME=aoc-kotlin
+IMAGE=gradle:8.14-jdk21
+
+if [ "$1" = "stop" ]; then container stop "$NAME" >/dev/null && echo stopped; exit; fi
+
+if ! container inspect "$NAME" 2>/dev/null | grep -q '"running"'; then
+    container rm "$NAME" >/dev/null 2>&1 || true
+    container volume create aoc-gradle-cache >/dev/null 2>&1 || true
+    container run -d --name "$NAME" \
+        -v "$(cd "$(dirname "$0")" && pwd)":/work \
+        -v aoc-gradle-cache:/home/gradle/.gradle \
+        -w /work "$IMAGE" sleep infinity >/dev/null
+fi
+
+container exec "$NAME" gradle --quiet run -Pday="${1:-1}"

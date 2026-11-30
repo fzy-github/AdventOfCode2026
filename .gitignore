@@ -1,0 +1,7 @@
+.gradle/
+build/
+.kotlin/
+.idea/
+inputs/*
+!inputs/*_sample.txt
+!inputs/.gitkeep
